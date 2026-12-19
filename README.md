@@ -9,30 +9,6 @@
 技术栈：Python 3.11+、Flask、SQLAlchemy/SQLite、pandas、NumPy、scikit-learn、
 Plotly、openpyxl、ReportLab、APScheduler 和 pytest。
 
-## 团队信息
-
-- 第4组，大二统计，教学班号 STAT2505.01
-- 组长：李天语，10255000408
-- 组员：朱奕菲，10255000405；陶璨，10255000401；杨昕玥，10255000462
-
-## 目录
-
-```text
-WeatherWear_期末课程设计/
-├─ source/             完整源码、测试和运行入口
-├─ data/               原始响应、快照、处理后 CSV、分析结果和数据字典
-├─ assets/             架构图、流程图、图标和展示素材
-├─ docs/               实验报告、测试报告、架构说明和使用说明
-├─ presentation/       12 分钟答辩 PPT
-├─ README.md
-├─ requirements.txt
-├─ requirements-test.txt
-├─ start.bat
-├─ start_offline.bat
-└─ run_tests.bat
-```
-
-答辩逐字稿单独保存，不在本提交包内。
 
 ## 首次启动
 
@@ -55,15 +31,6 @@ WeatherWear_期末课程设计/
 - 浏览器主流程控制台错误 0。
 - 1440、1024 和 390 三档视口无横向溢出。
 - 25 项代表性颜色对比检查全部通过。
-
-## 文档
-
-- 实验报告：`docs/云衣气象_期末课程设计实验报告.docx`
-- 测试报告：`docs/STAGE8_TEST_REPORT.md`
-- 使用说明：`docs/使用说明.md`
-- 系统架构：`docs/ARCHITECTURE.md`
-- 算法设计：`docs/ALGORITHM_DESIGN.md`
-- 数据字典：`data/DATA_DICTIONARY.md`
 
 ## 数据与安全边界
 
