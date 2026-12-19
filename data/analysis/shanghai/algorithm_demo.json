@@ -1,0 +1,670 @@
+{
+  "generated_at": "2026-12-10T11:06:24.578251+00:00",
+  "city": {
+    "slug": "shanghai",
+    "name": "上海",
+    "province": "上海市",
+    "country": "中国",
+    "latitude": 31.2304,
+    "longitude": 121.4737,
+    "timezone": "Asia/Shanghai"
+  },
+  "weather_context": {
+    "temperature_c": 5.7,
+    "apparent_temperature_c": 2.5,
+    "relative_humidity_pct": 69.0,
+    "wind_speed_kmh": 7.3,
+    "precipitation_probability_pct": 0.0,
+    "precipitation_mm": 0.0,
+    "uv_index": 0.0,
+    "aqi": 88.0,
+    "temp_max_c": 8.7,
+    "temp_min_c": 4.6,
+    "city_name": "上海"
+  },
+  "recommendations": {
+    "adult_default": {
+      "thermal_level": 3,
+      "thermal_label": "冷",
+      "items": {
+        "upper": [
+          "长袖上衣",
+          "毛衣或卫衣"
+        ],
+        "lower": [
+          "厚长裤"
+        ],
+        "outerwear": [
+          "厚外套或呢子大衣"
+        ],
+        "footwear": [
+          "闭口运动鞋或短靴"
+        ],
+        "rain_gear": [],
+        "accessories": [
+          "可选薄围巾"
+        ]
+      },
+      "reasons": [
+        {
+          "code": "base_thermal",
+          "text": "体感温度约 4.1 °C，基础保暖等级为 3 级（冷）。",
+          "effect": "确定基础服装层级"
+        }
+      ],
+      "notices": [],
+      "alternatives": [
+        "若室内较暖，可移除外套或中层，保留基础上衣和长裤。"
+      ],
+      "impacts": [
+        {
+          "key": "precipitation",
+          "label": "降水影响较低",
+          "severity": 0,
+          "score": 100.0,
+          "message": "降水概率 0%，常规出行一般无需额外雨具。",
+          "value": 0.0
+        },
+        {
+          "key": "uv",
+          "label": "紫外线影响较低",
+          "severity": 0,
+          "score": 100.0,
+          "message": "紫外线指数 0.0，紫外线影响较低。",
+          "value": 0.0
+        },
+        {
+          "key": "wind",
+          "label": "风力影响较低",
+          "severity": 0,
+          "score": 100.0,
+          "message": "风速 7.3 km/h，风力影响较低。",
+          "value": 7.3
+        },
+        {
+          "key": "temperature_range",
+          "label": "昼夜温差较小",
+          "severity": 0,
+          "score": 100.0,
+          "message": "昼夜温差 4.1 °C，昼夜温差较小。",
+          "value": 4.1
+        },
+        {
+          "key": "air_quality",
+          "label": "空气质量良",
+          "severity": 0,
+          "score": 77.2,
+          "message": "US AQI 为 88，属于“良”范围。",
+          "value": 88.0
+        }
+      ],
+      "comfort": {
+        "score": 70.8,
+        "level": "较舒适",
+        "components": [
+          {
+            "name": "apparent_temperature",
+            "score": 28.6,
+            "weight": 0.35,
+            "effective_weight": 0.35,
+            "explanation": "体感温度为 4.1，该项得分 28.6/100。"
+          },
+          {
+            "name": "humidity",
+            "score": 85.6,
+            "weight": 0.18,
+            "effective_weight": 0.18,
+            "explanation": "相对湿度为 69.0，该项得分 85.6/100。"
+          },
+          {
+            "name": "wind",
+            "score": 100.0,
+            "weight": 0.15,
+            "effective_weight": 0.15,
+            "explanation": "风速为 7.3，该项得分 100.0/100。"
+          },
+          {
+            "name": "precipitation",
+            "score": 100.0,
+            "weight": 0.15,
+            "effective_weight": 0.15,
+            "explanation": "降水概率为 0.0，该项得分 100.0/100。"
+          },
+          {
+            "name": "uv",
+            "score": 100.0,
+            "weight": 0.1,
+            "effective_weight": 0.1,
+            "explanation": "紫外线指数为 0.0，该项得分 100.0/100。"
+          },
+          {
+            "name": "air_quality",
+            "score": 77.2,
+            "weight": 0.07,
+            "effective_weight": 0.07,
+            "explanation": "空气质量 AQI为 88.0，该项得分 77.2/100。"
+          }
+        ],
+        "missing_inputs": [],
+        "explanations": [
+          "体感温度为 4.1，该项得分 28.6/100。",
+          "相对湿度为 69.0，该项得分 85.6/100。",
+          "风速为 7.3，该项得分 100.0/100。",
+          "降水概率为 0.0，该项得分 100.0/100。",
+          "紫外线指数为 0.0，该项得分 100.0/100。",
+          "空气质量 AQI为 88.0，该项得分 77.2/100。"
+        ],
+        "method_note": "按集中配置权重加权；缺失指标不填默认值，权重在可用指标间按比例重分配。"
+      },
+      "apparent": {
+        "value_c": 4.141301032458916,
+        "method": "wind_chill",
+        "applicable": true,
+        "reason": "低温且风速达到风寒指数适用范围。"
+      },
+      "disclaimer": null
+    },
+    "adult_cold_sensitive": {
+      "thermal_level": 4,
+      "thermal_label": "凉",
+      "items": {
+        "upper": [
+          "长袖上衣或薄针织衫"
+        ],
+        "lower": [
+          "常规长裤或长裙配打底"
+        ],
+        "outerwear": [
+          "轻便夹克或薄开衫"
+        ],
+        "footwear": [
+          "运动鞋或轻便闭口鞋"
+        ],
+        "rain_gear": [],
+        "accessories": []
+      },
+      "reasons": [
+        {
+          "code": "base_thermal",
+          "text": "体感温度约 4.1 °C，基础保暖等级为 3 级（冷）。",
+          "effect": "确定基础服装层级"
+        },
+        {
+          "code": "sensitivity_cold",
+          "text": "用户设置偏怕冷，增加一层可脱卸保暖衣物。",
+          "effect": "保暖等级 +1"
+        }
+      ],
+      "notices": [],
+      "alternatives": [
+        "若室内较暖，可移除外套或中层，保留基础上衣和长裤。"
+      ],
+      "impacts": [
+        {
+          "key": "precipitation",
+          "label": "降水影响较低",
+          "severity": 0,
+          "score": 100.0,
+          "message": "降水概率 0%，常规出行一般无需额外雨具。",
+          "value": 0.0
+        },
+        {
+          "key": "uv",
+          "label": "紫外线影响较低",
+          "severity": 0,
+          "score": 100.0,
+          "message": "紫外线指数 0.0，紫外线影响较低。",
+          "value": 0.0
+        },
+        {
+          "key": "wind",
+          "label": "风力影响较低",
+          "severity": 0,
+          "score": 100.0,
+          "message": "风速 7.3 km/h，风力影响较低。",
+          "value": 7.3
+        },
+        {
+          "key": "temperature_range",
+          "label": "昼夜温差较小",
+          "severity": 0,
+          "score": 100.0,
+          "message": "昼夜温差 4.1 °C，昼夜温差较小。",
+          "value": 4.1
+        },
+        {
+          "key": "air_quality",
+          "label": "空气质量良",
+          "severity": 0,
+          "score": 77.2,
+          "message": "US AQI 为 88，属于“良”范围。",
+          "value": 88.0
+        }
+      ],
+      "comfort": {
+        "score": 70.8,
+        "level": "较舒适",
+        "components": [
+          {
+            "name": "apparent_temperature",
+            "score": 28.6,
+            "weight": 0.35,
+            "effective_weight": 0.35,
+            "explanation": "体感温度为 4.1，该项得分 28.6/100。"
+          },
+          {
+            "name": "humidity",
+            "score": 85.6,
+            "weight": 0.18,
+            "effective_weight": 0.18,
+            "explanation": "相对湿度为 69.0，该项得分 85.6/100。"
+          },
+          {
+            "name": "wind",
+            "score": 100.0,
+            "weight": 0.15,
+            "effective_weight": 0.15,
+            "explanation": "风速为 7.3，该项得分 100.0/100。"
+          },
+          {
+            "name": "precipitation",
+            "score": 100.0,
+            "weight": 0.15,
+            "effective_weight": 0.15,
+            "explanation": "降水概率为 0.0，该项得分 100.0/100。"
+          },
+          {
+            "name": "uv",
+            "score": 100.0,
+            "weight": 0.1,
+            "effective_weight": 0.1,
+            "explanation": "紫外线指数为 0.0，该项得分 100.0/100。"
+          },
+          {
+            "name": "air_quality",
+            "score": 77.2,
+            "weight": 0.07,
+            "effective_weight": 0.07,
+            "explanation": "空气质量 AQI为 88.0，该项得分 77.2/100。"
+          }
+        ],
+        "missing_inputs": [],
+        "explanations": [
+          "体感温度为 4.1，该项得分 28.6/100。",
+          "相对湿度为 69.0，该项得分 85.6/100。",
+          "风速为 7.3，该项得分 100.0/100。",
+          "降水概率为 0.0，该项得分 100.0/100。",
+          "紫外线指数为 0.0，该项得分 100.0/100。",
+          "空气质量 AQI为 88.0，该项得分 77.2/100。"
+        ],
+        "method_note": "按集中配置权重加权；缺失指标不填默认值，权重在可用指标间按比例重分配。"
+      },
+      "apparent": {
+        "value_c": 4.141301032458916,
+        "method": "wind_chill",
+        "applicable": true,
+        "reason": "低温且风速达到风寒指数适用范围。"
+      },
+      "disclaimer": null
+    },
+    "child_commute": {
+      "thermal_level": 4,
+      "thermal_label": "凉",
+      "items": {
+        "upper": [
+          "长袖上衣或薄针织衫"
+        ],
+        "lower": [
+          "常规长裤或长裙配打底"
+        ],
+        "outerwear": [
+          "轻便夹克或薄开衫"
+        ],
+        "footwear": [
+          "运动鞋或轻便闭口鞋"
+        ],
+        "rain_gear": [],
+        "accessories": []
+      },
+      "reasons": [
+        {
+          "code": "base_thermal",
+          "text": "体感温度约 4.1 °C，基础保暖等级为 3 级（冷）。",
+          "effect": "确定基础服装层级"
+        },
+        {
+          "code": "age_child",
+          "text": "儿童对温度变化通常更敏感，采用更保守的保暖层级。",
+          "effect": "保暖等级 +1"
+        }
+      ],
+      "notices": [],
+      "alternatives": [
+        "若室内较暖，可移除外套或中层，保留基础上衣和长裤。",
+        "步行或骑行时，优先选择不限制活动、鞋底防滑的搭配。"
+      ],
+      "impacts": [
+        {
+          "key": "precipitation",
+          "label": "降水影响较低",
+          "severity": 0,
+          "score": 100.0,
+          "message": "降水概率 0%，常规出行一般无需额外雨具。",
+          "value": 0.0
+        },
+        {
+          "key": "uv",
+          "label": "紫外线影响较低",
+          "severity": 0,
+          "score": 100.0,
+          "message": "紫外线指数 0.0，紫外线影响较低。",
+          "value": 0.0
+        },
+        {
+          "key": "wind",
+          "label": "风力影响较低",
+          "severity": 0,
+          "score": 100.0,
+          "message": "风速 7.3 km/h，风力影响较低。",
+          "value": 7.3
+        },
+        {
+          "key": "temperature_range",
+          "label": "昼夜温差较小",
+          "severity": 0,
+          "score": 100.0,
+          "message": "昼夜温差 4.1 °C，昼夜温差较小。",
+          "value": 4.1
+        },
+        {
+          "key": "air_quality",
+          "label": "空气质量良",
+          "severity": 0,
+          "score": 77.2,
+          "message": "US AQI 为 88，属于“良”范围。",
+          "value": 88.0
+        }
+      ],
+      "comfort": {
+        "score": 70.8,
+        "level": "较舒适",
+        "components": [
+          {
+            "name": "apparent_temperature",
+            "score": 28.6,
+            "weight": 0.35,
+            "effective_weight": 0.35,
+            "explanation": "体感温度为 4.1，该项得分 28.6/100。"
+          },
+          {
+            "name": "humidity",
+            "score": 85.6,
+            "weight": 0.18,
+            "effective_weight": 0.18,
+            "explanation": "相对湿度为 69.0，该项得分 85.6/100。"
+          },
+          {
+            "name": "wind",
+            "score": 100.0,
+            "weight": 0.15,
+            "effective_weight": 0.15,
+            "explanation": "风速为 7.3，该项得分 100.0/100。"
+          },
+          {
+            "name": "precipitation",
+            "score": 100.0,
+            "weight": 0.15,
+            "effective_weight": 0.15,
+            "explanation": "降水概率为 0.0，该项得分 100.0/100。"
+          },
+          {
+            "name": "uv",
+            "score": 100.0,
+            "weight": 0.1,
+            "effective_weight": 0.1,
+            "explanation": "紫外线指数为 0.0，该项得分 100.0/100。"
+          },
+          {
+            "name": "air_quality",
+            "score": 77.2,
+            "weight": 0.07,
+            "effective_weight": 0.07,
+            "explanation": "空气质量 AQI为 88.0，该项得分 77.2/100。"
+          }
+        ],
+        "missing_inputs": [],
+        "explanations": [
+          "体感温度为 4.1，该项得分 28.6/100。",
+          "相对湿度为 69.0，该项得分 85.6/100。",
+          "风速为 7.3，该项得分 100.0/100。",
+          "降水概率为 0.0，该项得分 100.0/100。",
+          "紫外线指数为 0.0，该项得分 100.0/100。",
+          "空气质量 AQI为 88.0，该项得分 77.2/100。"
+        ],
+        "method_note": "按集中配置权重加权；缺失指标不填默认值，权重在可用指标间按比例重分配。"
+      },
+      "apparent": {
+        "value_c": 4.141301032458916,
+        "method": "wind_chill",
+        "applicable": true,
+        "reason": "低温且风速达到风寒指数适用范围。"
+      },
+      "disclaimer": "儿童和老人穿衣建议为生活辅助信息，请结合个体情况调整，不能替代医疗建议。"
+    }
+  },
+  "climate_clusters": {
+    "k": 3,
+    "silhouette_score": 0.26279,
+    "profiles": [
+      {
+        "cluster_id": 0,
+        "label": "闷湿",
+        "size": 59,
+        "percentage": 49.17,
+        "centroid": {
+          "temp_mean_c": 24.27,
+          "temp_range_c": 5.41,
+          "humidity_mean_pct": 81.58,
+          "wind_max_kmh": 14.03,
+          "precip_sum_mm": 7.51
+        },
+        "standardized_centroid": {
+          "temp_mean_c": 0.468,
+          "temp_range_c": -0.608,
+          "humidity_mean_pct": 0.662,
+          "wind_max_kmh": 0.035,
+          "precip_sum_mm": 0.156
+        },
+        "description": "日平均温度 24.3°C；昼夜温差 5.4°C；平均湿度 81.6%；日最大风速 14.0km/h；日降水量 7.5mm"
+      },
+      {
+        "cluster_id": 1,
+        "label": "凉爽",
+        "size": 59,
+        "percentage": 49.17,
+        "centroid": {
+          "temp_mean_c": 18.52,
+          "temp_range_c": 8.52,
+          "humidity_mean_pct": 67.83,
+          "wind_max_kmh": 13.05,
+          "precip_sum_mm": 0.36
+        },
+        "standardized_centroid": {
+          "temp_mean_c": -0.496,
+          "temp_range_c": 0.683,
+          "humidity_mean_pct": -0.718,
+          "wind_max_kmh": -0.182,
+          "precip_sum_mm": -0.372
+        },
+        "description": "日平均温度 18.5°C；昼夜温差 8.5°C；平均湿度 67.8%；日最大风速 13.0km/h；日降水量 0.4mm"
+      },
+      {
+        "cluster_id": 2,
+        "label": "偏热·多风",
+        "size": 2,
+        "percentage": 1.67,
+        "centroid": {
+          "temp_mean_c": 26.4,
+          "temp_range_c": 1.55,
+          "humidity_mean_pct": 91.5,
+          "wind_max_kmh": 33.5,
+          "precip_sum_mm": 91.5
+        },
+        "standardized_centroid": {
+          "temp_mean_c": 0.826,
+          "temp_range_c": -2.21,
+          "humidity_mean_pct": 1.657,
+          "wind_max_kmh": 4.329,
+          "precip_sum_mm": 6.36
+        },
+        "description": "日平均温度 26.4°C；昼夜温差 1.5°C；平均湿度 91.5%；日最大风速 33.5km/h；日降水量 91.5mm"
+      }
+    ],
+    "labels": [
+      0,
+      2,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "feature_columns": [
+      "temp_mean_c",
+      "temp_range_c",
+      "humidity_mean_pct",
+      "wind_max_kmh",
+      "precip_sum_mm"
+    ],
+    "omitted_features": {
+      "uv_index_max": "有效值比例仅 0.0%，低于 40% 阈值"
+    },
+    "imputed_values": {},
+    "k_selection": {
+      "criterion": "silhouette_score",
+      "candidate_scores": {
+        "2": 0.256374,
+        "3": 0.26279,
+        "4": 0.230237,
+        "5": 0.25533,
+        "6": 0.258204
+      },
+      "chosen_k": 3,
+      "reason": "在候选 k 中选择轮廓系数最高者；分数相同时选择较小的 k。"
+    },
+    "method_note": "KMeans 使用标准化欧氏距离，random_state 固定以保证可复现。聚类标签是基于中心特征的描述性总结，不代表天气因素与舒适度之间的因果关系。"
+  }
+}

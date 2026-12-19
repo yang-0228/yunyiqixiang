@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}{{ current_city_name }}天气 · 云衣气象{% endblock %}
+{% block content %}
+<section class="page-head weather-head">
+  <div>
+    <p class="eyebrow">Weather center</p>
+    <h1><span data-city-name>{{ current_city_name }}</span>天气</h1>
+    <p class="page-subtitle">逐小时、逐日与空气质量数据在同一视图内对比。</p>
+  </div>
+  <div class="page-actions">
+    <button class="button secondary" type="button" data-toggle-favorite>
+      <span class="favorite-star" aria-hidden="true">☆</span>
+      <span data-favorite-label>收藏城市</span>
+    </button>
+    <button class="button primary" type="button" data-refresh-weather>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v6h-6"/></svg>
+      刷新天气
+    </button>
+  </div>
+</section>
+
+<section class="data-status" data-data-status aria-live="polite">
+  <span class="mode-badge" data-mode-badge>正在连接</span>
+  <span data-source>数据来源：Open-Meteo</span>
+  <span data-updated-at>更新时间：加载中</span>
+  <span class="status-separator"></span>
+  <span data-stale-note></span>
+</section>
+
+<section class="error-panel hidden" data-error-panel role="alert">
+  <div><p class="eyebrow">城市状态</p><h2>无法显示该城市天气</h2><p data-error-message></p></div>
+  <div class="inline-actions"><button class="button primary" type="button" data-retry>重试</button><a class="button secondary" href="{{ url_for('pages.index') }}">返回今日穿搭</a></div>
+</section>
+
+<section class="weather-summary-grid loading-shell" data-weather-page>
+  <article class="current-detail card">
+    <div class="weather-scene large" data-weather-icon aria-hidden="true"></div>
+    <div>
+      <p class="eyebrow" data-current-time>当前天气</p>
+      <div class="temperature-line"><strong data-current-temp>--</strong><span>°</span></div>
+      <h2 data-weather-condition>加载中</h2>
+      <p data-feels-like>体感温度加载中</p>
+    </div>
+  </article>
+  <article class="day-summary card">
+    <p class="eyebrow">Today</p>
+    <div class="day-range"><span data-today-low>--°</span><div class="range-track"><span></span></div><span data-today-high>--°</span></div>
+    <dl class="sun-times">
+      <div><dt>日出</dt><dd data-sunrise>--:--</dd></div>
+      <div><dt>日落</dt><dd data-sunset>--:--</dd></div>
+      <div><dt>温差</dt><dd data-diurnal-range>--°C</dd></div>
+    </dl>
+    <p class="summary-copy" data-day-summary></p>
+  </article>
+  <article class="air-summary card">
+    <p class="eyebrow">Air & UV</p>
+    <div class="air-score"><strong data-aqi-value>--</strong><span>US AQI</span></div>
+    <p data-aqi-label>空气质量加载中</p>
+    <div class="mini-stat"><span>紫外线指数</span><strong data-uv-value>--</strong></div>
+    <div class="mini-stat"><span>降水概率</span><strong data-rain-value>--%</strong></div>
+  </article>
+</section>
+
+<section class="chart-grid loading-shell" data-weather-page>
+  <article class="chart-card card wide">
+    <div class="card-heading"><div><p class="eyebrow">24 hours</p><h2>温度与体感温度</h2></div><span>°C</span></div>
+    <div class="chart-frame" id="weather-temperature-chart" aria-label="未来24小时温度与体感温度折线图"></div>
+  </article>
+  <article class="chart-card card">
+    <div class="card-heading"><div><p class="eyebrow">Precipitation</p><h2>降水概率</h2></div><span>%</span></div>
+    <div class="chart-frame compact" id="weather-precipitation-chart" aria-label="未来24小时降水概率柱状图"></div>
+  </article>
+  <article class="chart-card card">
+    <div class="card-heading"><div><p class="eyebrow">Humidity</p><h2>相对湿度</h2></div><span>%</span></div>
+    <div class="chart-frame compact" id="weather-humidity-chart" aria-label="未来24小时湿度趋势图"></div>
+  </article>
+  <article class="chart-card card">
+    <div class="card-heading"><div><p class="eyebrow">Wind</p><h2>风速与阵风</h2></div><span>km/h</span></div>
+    <div class="chart-frame compact" id="weather-wind-chart" aria-label="未来24小时风速与阵风图"></div>
+  </article>
+  <article class="chart-card card">
+    <div class="card-heading"><div><p class="eyebrow">Air quality</p><h2>空气质量与紫外线</h2></div><span>AQI / UV</span></div>
+    <div class="chart-frame compact" id="weather-air-chart" aria-label="未来24小时空气质量趋势图"></div>
+  </article>
+  <article class="chart-card card wide">
+    <div class="card-heading"><div><p class="eyebrow">15 days</p><h2>逐日温度范围</h2></div><span>°C</span></div>
+    <div class="chart-frame" id="weather-daily-chart" aria-label="未来15日温度范围与降水概率图"></div>
+  </article>
+</section>
+
+<section class="forecast-section card loading-shell" data-weather-page>
+  <div class="card-heading"><div><p class="eyebrow">15-day forecast</p><h2>逐日天气</h2></div><span class="soft-label">按本地日期</span></div>
+  <div class="daily-list" data-daily-list></div>
+</section>
+
+<section class="data-note card loading-shell" data-weather-page>
+  <div><p class="eyebrow">Data note</p><h2>数据说明</h2></div>
+  <p data-data-note>页面会区分实时、缓存和离线快照。Open-Meteo 返回的是最新可用模型天气数据，不等同于气象站实时观测。</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/plotly.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/weather.js') }}" defer></script>
+{% endblock %}
+

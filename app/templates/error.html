@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ status_code }} · {{ title }} · 云衣气象{% endblock %}
+{% block content %}
+<section class="error-page">
+  <div class="error-code">{{ status_code }}</div>
+  <p class="eyebrow">Something went off course</p>
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  <div class="inline-actions">
+    <a class="button primary" href="{{ url_for('pages.index') }}">返回今日穿搭</a>
+    <a class="button secondary" href="{{ url_for('pages.weather_center', slug='shanghai') }}">查看上海天气</a>
+  </div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,10 @@
+{
+  "generated_at": "2026-12-10T10:56:38.963851+00:00",
+  "source": "Open-Meteo",
+  "completed_cities": [
+    "shanghai",
+    "beijing",
+    "chengdu"
+  ],
+  "failed_cities": []
+}

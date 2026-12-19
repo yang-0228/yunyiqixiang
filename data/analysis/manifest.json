@@ -1,0 +1,73 @@
+{
+  "generated_at": "2026-12-10T11:06:24.578251+00:00",
+  "profiles": {
+    "adult_default": {
+      "age_group": "adult",
+      "sensitivity": "normal",
+      "activity": "medium",
+      "outdoor_duration": "short",
+      "transport": "transit",
+      "rain_sensitive": false,
+      "sun_sensitive": false
+    },
+    "adult_cold_sensitive": {
+      "age_group": "adult",
+      "sensitivity": "cold",
+      "activity": "medium",
+      "outdoor_duration": "short",
+      "transport": "transit",
+      "rain_sensitive": false,
+      "sun_sensitive": false
+    },
+    "child_commute": {
+      "age_group": "child",
+      "sensitivity": "normal",
+      "activity": "medium",
+      "outdoor_duration": "medium",
+      "transport": "walk",
+      "rain_sensitive": true,
+      "sun_sensitive": false
+    }
+  },
+  "cities": {
+    "shanghai": {
+      "path": "C:\\Users\\85320\\WPS Cloud\\WPSDrive\\1866950926\\WPS企业云盘\\华东师范大学\\我的企业文档\\应用\\学习\\项目\\程序设计\\weather_wardrobe\\data\\analysis\\shanghai\\algorithm_demo.json",
+      "cluster_k": 3,
+      "silhouette_score": 0.26279,
+      "omitted_features": {
+        "uv_index_max": "有效值比例仅 0.0%，低于 40% 阈值"
+      },
+      "recommendations": {
+        "adult_default": 3,
+        "adult_cold_sensitive": 4,
+        "child_commute": 4
+      }
+    },
+    "beijing": {
+      "path": "C:\\Users\\85320\\WPS Cloud\\WPSDrive\\1866950926\\WPS企业云盘\\华东师范大学\\我的企业文档\\应用\\学习\\项目\\程序设计\\weather_wardrobe\\data\\analysis\\beijing\\algorithm_demo.json",
+      "cluster_k": 5,
+      "silhouette_score": 0.295108,
+      "omitted_features": {
+        "uv_index_max": "有效值比例仅 0.0%，低于 40% 阈值"
+      },
+      "recommendations": {
+        "adult_default": 2,
+        "adult_cold_sensitive": 3,
+        "child_commute": 3
+      }
+    },
+    "chengdu": {
+      "path": "C:\\Users\\85320\\WPS Cloud\\WPSDrive\\1866950926\\WPS企业云盘\\华东师范大学\\我的企业文档\\应用\\学习\\项目\\程序设计\\weather_wardrobe\\data\\analysis\\chengdu\\algorithm_demo.json",
+      "cluster_k": 2,
+      "silhouette_score": 0.654015,
+      "omitted_features": {
+        "uv_index_max": "有效值比例仅 0.0%，低于 40% 阈值"
+      },
+      "recommendations": {
+        "adult_default": 3,
+        "adult_cold_sensitive": 4,
+        "child_commute": 4
+      }
+    }
+  }
+}

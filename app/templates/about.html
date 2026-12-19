@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}数据来源与说明 · 云衣气象{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">About the data</p>
+    <h1>数据来源与使用边界</h1>
+    <p class="page-subtitle">系统需要让每一项建议都能追溯到数据时间、来源和计算依据。</p>
+  </div>
+</section>
+
+<section class="about-grid">
+  <article class="card about-card">
+    <p class="eyebrow">Source</p>
+    <h2>Open-Meteo</h2>
+    <p>天气、空气质量和历史数据来自 Open-Meteo 公开接口。接口无需 API Key，数据为最新可用模型数据，不等同于本地气象站实时观测。</p>
+    <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">访问 Open-Meteo 官网 →</a>
+  </article>
+  <article class="card about-card">
+    <p class="eyebrow">Data modes</p>
+    <h2>三种数据状态</h2>
+    <dl class="mode-list">
+      <div><dt>实时获取</dt><dd>本次请求从天气服务成功取得。</dd></div>
+      <div><dt>缓存数据</dt><dd>使用上次成功结果，可能已经过期。</dd></div>
+      <div><dt>离线快照</dt><dd>断网演示数据，并标明采集时间。</dd></div>
+    </dl>
+  </article>
+  <article class="card about-card">
+    <p class="eyebrow">Computation</p>
+    <h2>算法说明</h2>
+    <p>体感温度结合风寒、热指数与温湿风公式。舒适度由体感、湿度、风力、降水、紫外线和 AQI 加权计算，缺失指标不会伪造填补。</p>
+  </article>
+  <article class="card about-card warning-about">
+    <p class="eyebrow">Disclaimer</p>
+    <h2>使用边界</h2>
+    <p>穿衣建议用于生活辅助，不构成医疗或安全保证。页面中的“天气提醒”是系统阈值风险提示，不代表官方气象预警。</p>
+  </article>
+</section>
+
+<section class="version-card card">
+  <div><span>系统版本</span><strong>WeatherWear {{ config.SYSTEM_VERSION }}</strong></div>
+  <div><span>数据提供方</span><strong>Open-Meteo</strong></div>
+  <div><span>算法</span><strong>组合体感 + KMeans</strong></div>
+  <div><span>存储</span><strong>本地 SQLite</strong></div>
+</section>
+{% endblock %}
+

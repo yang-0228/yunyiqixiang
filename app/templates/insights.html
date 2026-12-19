@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}天气洞察 · 云衣气象{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Weather insights</p>
+    <h1>看见天气的长期模式</h1>
+    <p class="page-subtitle">用历史统计和 KMeans 发现舒适类型、典型天气和异常日期。</p>
+  </div>
+</section>
+
+<section class="insight-toolbar card">
+  <label class="inline-field">城市
+    <select id="insight-city">
+      <option value="shanghai">上海</option>
+      <option value="beijing">北京</option>
+      <option value="chengdu">成都</option>
+    </select>
+  </label>
+  <label class="inline-field">分析范围
+    <select id="insight-days">
+      <option value="60">最近 60 天</option>
+      <option value="90">最近 90 天</option>
+      <option value="120" selected>最近 120 天</option>
+    </select>
+  </label>
+  <button class="button primary" type="button" data-run-insights>重新分析</button>
+</section>
+
+<section class="error-panel hidden" data-insight-error role="alert">
+  <div><p class="eyebrow">分析状态</p><h2>暂时无法生成天气洞察</h2><p data-insight-error-text></p></div>
+  <button class="button primary" type="button" data-run-insights>重试</button>
+</section>
+
+<section class="insight-content loading-shell" data-insight-content>
+  <div class="insight-metrics">
+    <article class="card"><span>平均温度</span><strong data-insight-temp>--°C</strong></article>
+    <article class="card"><span>最低 / 最高</span><strong data-insight-range>--</strong></article>
+    <article class="card"><span>累计降水</span><strong data-insight-rain>-- mm</strong></article>
+    <article class="card"><span>异常天气</span><strong data-insight-anomalies>-- 天</strong></article>
+  </div>
+  <div class="insight-grid">
+    <article class="chart-card card">
+      <div class="card-heading"><div><p class="eyebrow">Clusters</p><h2>舒适类型分布</h2></div><span data-cluster-k>-- 类</span></div>
+      <div class="chart-frame compact" id="cluster-distribution-chart" aria-label="KMeans聚类类型分布图"></div>
+    </article>
+    <article class="chart-card card">
+      <div class="card-heading"><div><p class="eyebrow">Centroid</p><h2>温度聚类中心</h2></div><span>°C</span></div>
+      <div class="chart-frame compact" id="cluster-temperature-chart" aria-label="各聚类温度中心图"></div>
+    </article>
+  </div>
+  <section class="cluster-profile-section card">
+    <div class="card-heading"><div><p class="eyebrow">Profiles</p><h2>聚类类型解读</h2></div><span data-silhouette>轮廓系数 --</span></div>
+    <div class="cluster-profile-grid" data-cluster-profiles></div>
+  </section>
+  <section class="anomaly-section card">
+    <div class="card-heading"><div><p class="eyebrow">Anomalies</p><h2>异常天气日期</h2></div><span>规则提示</span></div>
+    <div class="anomaly-list" data-anomaly-list></div>
+  </section>
+  <section class="method-card card">
+    <div><p class="eyebrow">Method note</p><h2>如何理解这些结果</h2></div>
+    <p data-insight-method></p>
+  </section>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/plotly.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/insights.js') }}" defer></script>
+{% endblock %}
+

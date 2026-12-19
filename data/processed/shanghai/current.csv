@@ -1,0 +1,2 @@
+﻿city_slug,city_name,latitude,longitude,timezone,time,temperature_c,apparent_temperature_c,relative_humidity_pct,precipitation_mm,rain_mm,showers_mm,snowfall_cm,weather_code,cloud_cover_pct,pressure_hpa,wind_speed_kmh,wind_direction_deg,wind_gusts_kmh,is_day,source,data_mode,captured_at,weather_condition
+shanghai,上海,31.2304,121.4737,Asia/Shanghai,2026-12-10T18:45:00+0800,5.7,2.6,69.0,0.0,0.0,0.0,0.0,3,81.0,1026.9,7.3,295.0,14.0,0,Open-Meteo,snapshot,2026-12-10T10:56:30.823903+00:00,阴

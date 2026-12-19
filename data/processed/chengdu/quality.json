@@ -1,0 +1,66 @@
+{
+  "current.csv": {
+    "rows_output": 1,
+    "duplicates_removed": 0,
+    "rows_removed_by_required_time": 0,
+    "invalid_values_set_to_null": {},
+    "missing_counts": {},
+    "timezone": "datetime64[ns, Asia/Shanghai]"
+  },
+  "hourly.csv": {
+    "rows_output": 408,
+    "duplicates_removed": 0,
+    "rows_removed_by_required_time": 0,
+    "invalid_values_set_to_null": {},
+    "missing_counts": {},
+    "timezone": "datetime64[ns, Asia/Shanghai]"
+  },
+  "daily.csv": {
+    "rows_output": 17,
+    "duplicates_removed": 0,
+    "rows_removed_by_required_time": 0,
+    "invalid_values_set_to_null": {},
+    "missing_counts": {},
+    "timezone": "datetime64[ns, Asia/Shanghai]"
+  },
+  "air_quality_current.csv": {
+    "rows_output": 1,
+    "duplicates_removed": 0,
+    "rows_removed_by_required_time": 0,
+    "invalid_values_set_to_null": {},
+    "missing_counts": {
+      "alder_pollen": 1,
+      "birch_pollen": 1,
+      "grass_pollen": 1,
+      "mugwort_pollen": 1,
+      "olive_pollen": 1,
+      "ragweed_pollen": 1
+    },
+    "timezone": "datetime64[ns, Asia/Shanghai]"
+  },
+  "air_quality_hourly.csv": {
+    "rows_output": 120,
+    "duplicates_removed": 0,
+    "rows_removed_by_required_time": 0,
+    "invalid_values_set_to_null": {},
+    "missing_counts": {
+      "alder_pollen": 120,
+      "birch_pollen": 120,
+      "grass_pollen": 120,
+      "mugwort_pollen": 120,
+      "olive_pollen": 120,
+      "ragweed_pollen": 120
+    },
+    "timezone": "datetime64[ns, Asia/Shanghai]"
+  },
+  "history.csv": {
+    "rows_output": 120,
+    "duplicates_removed": 0,
+    "rows_removed_by_required_time": 0,
+    "invalid_values_set_to_null": {},
+    "missing_counts": {
+      "uv_index_max": 120
+    },
+    "timezone": "datetime64[ns, Asia/Shanghai]"
+  }
+}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}旅行穿搭规划 · 云衣气象{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Travel planner</p>
+    <h1>带上合适的衣服去旅行</h1>
+    <p class="page-subtitle">根据目的地天气、日期和活动类型生成每日建议与行李清单。</p>
+  </div>
+  <a class="button secondary" href="{{ url_for('pages.compare', city=current_city_slug) }}">先比较城市</a>
+</section>
+
+<section class="travel-layout">
+  <form class="travel-form card" id="travel-form">
+    <div class="card-heading"><div><p class="eyebrow">Plan</p><h2>创建旅行计划</h2></div><span>最多 15 天</span></div>
+    <div class="form-grid">
+      <label>目的地
+        <select id="travel-city" required>
+          <option value="shanghai">上海</option>
+          <option value="beijing">北京</option>
+          <option value="chengdu">成都</option>
+        </select>
+      </label>
+      <label>活动类型
+        <select id="travel-activity" required>
+          <option value="casual">休闲旅行</option>
+          <option value="sightseeing">城市观光</option>
+          <option value="outdoor">户外活动</option>
+          <option value="business">商务出行</option>
+        </select>
+      </label>
+      <label>开始日期<input id="travel-start" type="date" required></label>
+      <label>结束日期<input id="travel-end" type="date" required></label>
+    </div>
+    <p class="form-hint">系统只生成当前预报范围内可用日期，超出范围会明确提示。</p>
+    <p class="form-error hidden" id="travel-error" role="alert"></p>
+    <button class="button primary full-width" type="submit" data-create-trip>生成旅行计划</button>
+  </form>
+
+  <aside class="travel-guide card">
+    <p class="eyebrow">How it works</p>
+    <h2>你的旅行清单会包含</h2>
+    <ul>
+      <li>每日天气和穿衣层级</li>
+      <li>昼夜温差与降水风险</li>
+      <li>衣物数量与鞋履建议</li>
+      <li>雨具、防晒和证件杂物</li>
+    </ul>
+    <p>旅行日建议使用日尺度温度估算，具体时段仍应查看实时天气。</p>
+  </aside>
+</section>
+
+<section class="travel-result hidden" data-travel-result>
+  <div class="trip-result-head card">
+    <div>
+      <p class="eyebrow">Your trip</p>
+      <h2 data-trip-title>旅行计划</h2>
+      <p data-trip-meta></p>
+    </div>
+    <div class="inline-actions">
+      <button class="button secondary" type="button" data-export-trip>导出 Excel</button>
+      <button class="button primary" type="button" data-new-trip>新建计划</button>
+    </div>
+  </div>
+  <p class="alert-banner hidden" data-trip-warning></p>
+  <div class="trip-days" data-trip-days></div>
+  <section class="packing-section card">
+    <div class="card-heading"><div><p class="eyebrow">Packing list</p><h2>行李清单</h2></div><span data-packing-progress></span></div>
+    <div class="packing-grid" data-packing-list></div>
+  </section>
+</section>
+
+<section class="recent-trips card">
+  <div class="card-heading"><div><p class="eyebrow">Recent plans</p><h2>最近旅行计划</h2></div><button class="button ghost" type="button" data-reload-trips>刷新</button></div>
+  <div class="recent-trip-list" data-recent-trips></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/travel.js') }}" defer></script>
+{% endblock %}
+

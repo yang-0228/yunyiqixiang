@@ -1,0 +1,2 @@
+﻿city_slug,city_name,timezone,time,us_aqi,pm10_ug_m3,pm2_5_ug_m3,carbon_monoxide_ug_m3,nitrogen_dioxide_ug_m3,sulphur_dioxide_ug_m3,ozone_ug_m3,uv_index,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen,source,data_mode,captured_at
+chengdu,成都,Asia/Shanghai,2026-12-10T18:00:00+0800,158.0,48.4,47.8,2066.0,42.2,13.3,45.0,0.0,,,,,,,Open-Meteo,snapshot,2026-12-10T10:56:38.931722+00:00

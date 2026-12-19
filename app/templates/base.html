@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>{% block title %}云衣气象{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body
+  data-page="{{ active_page }}"
+  data-city-slug="{{ current_city_slug }}"
+  data-city-label="{{ current_city_name }}"
+  data-offline-only="{{ 'true' if offline_only else 'false' }}"
+>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="{{ url_for('pages.index', city=current_city_slug) }}" aria-label="云衣气象首页">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>云衣气象</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="主导航">
+        <a class="nav-link {{ 'active' if active_page == 'dashboard' else '' }}" data-nav="dashboard" href="{{ url_for('pages.index', city=current_city_slug) }}">今日穿搭</a>
+        <a class="nav-link {{ 'active' if active_page == 'weather' else '' }}" data-nav="weather" href="{{ url_for('pages.weather_center', slug=current_city_slug) }}">天气中心</a>
+        <a class="nav-link {{ 'active' if active_page == 'wardrobe' else '' }}" data-nav="wardrobe" href="{{ url_for('pages.wardrobe', city=current_city_slug) }}">数字衣橱</a>
+        <a class="nav-link {{ 'active' if active_page == 'compare' else '' }}" data-nav="compare" href="{{ url_for('pages.compare', city=current_city_slug) }}">城市比较</a>
+        <a class="nav-link {{ 'active' if active_page == 'travel' else '' }}" data-nav="travel" href="{{ url_for('pages.travel', city=current_city_slug) }}">旅行规划</a>
+        <a class="nav-link {{ 'active' if active_page == 'insights' else '' }}" data-nav="insights" href="{{ url_for('pages.insights', city=current_city_slug) }}">天气洞察</a>
+        <a class="nav-link {{ 'active' if active_page == 'favorites' else '' }}" data-nav="favorites" href="{{ url_for('pages.favorites', city=current_city_slug) }}">收藏记录</a>
+        <a class="nav-link {{ 'active' if active_page == 'settings' else '' }}" data-nav="settings" href="{{ url_for('pages.settings', city=current_city_slug) }}">个人设置</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="city-trigger" type="button" id="open-city-search" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.1 7-12A7 7 0 1 0 5 9c0 6.9 7 12 7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span id="header-city-name">{{ current_city_name }}</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg>
+        </button>
+        <button class="theme-button" type="button" id="theme-toggle" aria-label="切换明暗主题" title="切换明暗主题">
+          <span class="theme-symbol" aria-hidden="true">◐</span>
+        </button>
+        <button class="menu-button" type="button" id="menu-button" aria-controls="main-nav" aria-expanded="false" aria-label="打开导航">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <strong>云衣气象 WeatherWear</strong>
+      <p>数据来源 Open-Meteo。穿衣建议仅用于生活辅助，不替代医疗或安全建议。</p>
+    </div>
+    <div class="footer-links">
+      <a href="{{ url_for('pages.settings') }}">个性化设置</a>
+      <a href="{{ url_for('pages.about') }}">数据来源</a>
+      <a href="/api">接口状态</a>
+    </div>
+  </footer>
+
+  <dialog class="search-dialog" id="city-search-dialog" aria-labelledby="city-search-title">
+    <div class="dialog-header">
+      <div><p class="eyebrow">切换城市</p><h2 id="city-search-title">搜索天气城市</h2></div>
+      <button class="icon-button" type="button" data-close-dialog="city-search-dialog" aria-label="关闭城市搜索">×</button>
+    </div>
+    <label class="search-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+      <input id="city-search-input" type="search" placeholder="输入城市名，如上海、北京、成都" autocomplete="off" maxlength="50">
+    </label>
+    <p class="search-help" id="city-search-help">支持本地快照城市，最近选择会自动保存。</p>
+    <div class="city-results" id="city-search-results" aria-live="polite"></div>
+  </dialog>
+
+  <dialog class="confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="dialog-header">
+      <h2 id="confirm-title">确认操作</h2>
+      <button class="icon-button" type="button" data-close-dialog="confirm-dialog" aria-label="关闭">×</button>
+    </div>
+    <p id="confirm-message">是否继续？</p>
+    <div class="dialog-actions">
+      <button class="button secondary" type="button" data-close-dialog="confirm-dialog">取消</button>
+      <button class="button danger" type="button" id="confirm-accept">确认</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="{{ url_for('static', filename='js/core.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
+

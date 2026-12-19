@@ -1,0 +1,11 @@
+requests>=2.32,<3
+pandas>=2.2,<3
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+Flask>=3.1,<4
+Flask-SQLAlchemy>=3.1,<4
+openpyxl>=3.1,<4
+reportlab>=4.2,<5
+plotly>=6.0,<7
+APScheduler>=3.10,<4
+

@@ -1,0 +1,2 @@
+﻿city_slug,city_name,timezone,time,us_aqi,pm10_ug_m3,pm2_5_ug_m3,carbon_monoxide_ug_m3,nitrogen_dioxide_ug_m3,sulphur_dioxide_ug_m3,ozone_ug_m3,uv_index,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen,source,data_mode,captured_at
+beijing,北京,Asia/Shanghai,2026-12-10T18:00:00+0800,248.0,315.7,310.1,5305.0,81.5,55.8,0.0,0.0,,,,,,,Open-Meteo,snapshot,2026-12-10T10:56:34.754071+00:00

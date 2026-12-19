@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}多城市比较 · 云衣气象{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">City comparison</p>
+    <h1>把几座城市放在一起看</h1>
+    <p class="page-subtitle">比较体感、舒适度、空气质量和穿衣层级，快速判断目的地差异。</p>
+  </div>
+  <a class="button secondary" href="{{ url_for('pages.travel', city=current_city_slug) }}">规划旅行穿搭</a>
+</section>
+
+<section class="compare-selector card">
+  <div>
+    <strong>选择 2 至 4 个城市</strong>
+    <p>当前完整天气支持上海、北京、成都。</p>
+  </div>
+  <div class="city-check-grid">
+    <label class="city-check"><input type="checkbox" name="compare-city" value="shanghai" checked><span>上海</span></label>
+    <label class="city-check"><input type="checkbox" name="compare-city" value="beijing" checked><span>北京</span></label>
+    <label class="city-check"><input type="checkbox" name="compare-city" value="chengdu"><span>成都</span></label>
+  </div>
+  <button class="button primary" type="button" data-run-compare>开始比较</button>
+</section>
+
+<section class="error-panel hidden" data-compare-error role="alert">
+  <div><p class="eyebrow">比较失败</p><h2>暂时无法生成比较结果</h2><p data-compare-error-text></p></div>
+  <button class="button primary" type="button" data-run-compare>重试</button>
+</section>
+
+<section class="compare-content loading-shell" data-compare-content>
+  <article class="chart-card card">
+    <div class="card-heading">
+      <div><p class="eyebrow">Metric view</p><h2>统一指标对比</h2></div>
+      <label class="inline-field compact-field">比较指标
+        <select id="compare-metric">
+          <option value="comfort">舒适度</option>
+          <option value="temperature">温度</option>
+          <option value="precipitation">降水概率</option>
+          <option value="aqi">空气质量</option>
+          <option value="uv">紫外线</option>
+          <option value="thermal">穿衣层级</option>
+        </select>
+      </label>
+    </div>
+    <div class="chart-frame" id="compare-chart" aria-label="多城市统一指标比较图"></div>
+  </article>
+  <div class="comparison-cards" data-comparison-cards></div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/plotly.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/compare.js') }}" defer></script>
+{% endblock %}
+

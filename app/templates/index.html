@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}今日穿搭 · 云衣气象{% endblock %}
+{% block content %}
+<section class="page-head dashboard-head">
+  <div>
+    <p class="eyebrow">Today · <span id="dashboard-date">今日</span></p>
+    <h1>今天，穿得刚刚好</h1>
+    <p class="page-subtitle">结合体感、湿度、风力、降水和你的偏好，给出可解释的穿衣决策。</p>
+  </div>
+  <div class="page-actions">
+    <button class="button secondary" type="button" data-toggle-favorite>
+      <span class="favorite-star" aria-hidden="true">☆</span>
+      <span data-favorite-label>收藏城市</span>
+    </button>
+    <button class="button primary" type="button" data-refresh-weather>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v6h-6"/></svg>
+      刷新天气
+    </button>
+  </div>
+</section>
+
+<section class="data-status" data-data-status aria-live="polite">
+  <span class="mode-badge" data-mode-badge>正在连接</span>
+  <span data-source>数据来源：Open-Meteo</span>
+  <span data-updated-at>更新时间：加载中</span>
+  <span class="status-separator"></span>
+  <span data-stale-note></span>
+</section>
+
+<section class="error-panel hidden" data-error-panel role="alert">
+  <div><p class="eyebrow">数据状态</p><h2>天气暂时没有加载出来</h2><p data-error-message>请检查本地服务后重试。</p></div>
+  <button class="button primary" type="button" data-retry>重新加载</button>
+</section>
+
+<section class="alert-banner hidden" data-weather-alert role="status">
+  <span class="alert-icon" aria-hidden="true">!</span>
+  <div><strong>出门提醒</strong><p data-weather-alert-text></p></div>
+</section>
+
+<section class="dashboard-grid loading-shell" data-dashboard>
+  <article class="weather-hero card">
+    <div class="weather-scene" data-weather-icon aria-hidden="true"></div>
+    <div class="weather-main">
+      <div class="place-line"><span data-city-name>正在获取城市</span><span class="weather-condition" data-weather-condition>—</span></div>
+      <div class="temperature-line"><strong data-current-temp>--</strong><span>°</span></div>
+      <p data-feels-like>体感温度加载中</p>
+    </div>
+    <div class="weather-foot">
+      <span>24 小时趋势</span>
+      <a href="#" data-weather-center-link>查看天气中心 <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+
+  <article class="comfort-card card">
+    <div class="card-heading">
+      <div><p class="eyebrow">Comfort</p><h2>体感舒适度</h2></div>
+      <span class="soft-label" data-comfort-level>加载中</span>
+    </div>
+    <div class="comfort-layout">
+      <div class="comfort-ring" data-comfort-ring style="--score:0">
+        <div><strong data-comfort-score>--</strong><span>/100</span></div>
+      </div>
+      <div class="comfort-factors" data-comfort-factors></div>
+    </div>
+    <p class="method-note" data-comfort-note></p>
+  </article>
+
+  <article class="metrics-panel card">
+    <div class="metric-item"><span class="metric-icon humidity" aria-hidden="true">≈</span><div><span>相对湿度</span><strong data-metric="humidity">--%</strong></div></div>
+    <div class="metric-item"><span class="metric-icon wind" aria-hidden="true">↝</span><div><span>风速</span><strong data-metric="wind">-- km/h</strong></div></div>
+    <div class="metric-item"><span class="metric-icon uv" aria-hidden="true">☼</span><div><span>紫外线</span><strong data-metric="uv">--</strong></div></div>
+    <div class="metric-item"><span class="metric-icon rain" aria-hidden="true">⌄</span><div><span>降水概率</span><strong data-metric="rain">--%</strong></div></div>
+    <div class="metric-item"><span class="metric-icon air" aria-hidden="true">◎</span><div><span>空气质量</span><strong data-metric="aqi">--</strong></div></div>
+    <div class="metric-item"><span class="metric-icon range" aria-hidden="true">↕</span><div><span>昼夜温差</span><strong data-metric="range">--°C</strong></div></div>
+  </article>
+
+  <article class="outfit-card card">
+    <div class="card-heading">
+      <div><p class="eyebrow">Outfit</p><h2>今日穿衣方案</h2></div>
+      <span class="thermal-badge" data-thermal-label>加载中</span>
+    </div>
+    <div class="outfit-grid" data-outfit-items></div>
+    <div class="reason-box">
+      <div class="reason-title"><strong>为什么这样推荐</strong><a href="{{ url_for('pages.settings', city=current_city_slug) }}">调整偏好</a></div>
+      <ul class="reason-list" data-recommendation-reasons></ul>
+    </div>
+    <div class="outfit-footer">
+      <p data-recommendation-disclaimer></p>
+      <a class="button secondary" href="{{ url_for('pages.wardrobe', city=current_city_slug) }}">去数字衣橱搭配</a>
+    </div>
+  </article>
+
+  <article class="trend-card card">
+    <div class="card-heading">
+      <div><p class="eyebrow">Next 24 hours</p><h2>温度与降水走势</h2></div>
+      <a href="#" data-weather-center-link>查看详情</a>
+    </div>
+    <div class="chart-frame dashboard-chart" id="dashboard-hourly-chart" aria-label="未来24小时温度和降水概率图表"></div>
+    <p class="chart-summary" data-hourly-summary></p>
+  </article>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='vendor/plotly.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}
+

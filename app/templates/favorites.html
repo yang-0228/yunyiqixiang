@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}收藏与历史 · 云衣气象{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Library</p>
+    <h1>收藏、历史与导出</h1>
+    <p class="page-subtitle">把常用城市、穿搭方案和最近查询集中在一个地方。</p>
+  </div>
+</section>
+
+<section class="library-tabs" role="tablist" aria-label="收藏与历史分类">
+  <button class="library-tab active" type="button" role="tab" aria-selected="true" data-library-tab="cities">收藏城市</button>
+  <button class="library-tab" type="button" role="tab" aria-selected="false" data-library-tab="outfits">收藏穿搭</button>
+  <button class="library-tab" type="button" role="tab" aria-selected="false" data-library-tab="history">查询历史</button>
+  <button class="library-tab" type="button" role="tab" aria-selected="false" data-library-tab="exports">导出中心</button>
+</section>
+
+<section class="library-panel active loading-shell" data-library-panel="cities" role="tabpanel">
+  <div class="favorite-grid" data-favorite-cities></div>
+</section>
+
+<section class="library-panel loading-shell" data-library-panel="outfits" role="tabpanel" hidden>
+  <div class="outfit-library-grid" data-favorite-outfits></div>
+</section>
+
+<section class="library-panel loading-shell" data-library-panel="history" role="tabpanel" hidden>
+  <div class="history-list card" data-query-history></div>
+</section>
+
+<section class="library-panel" data-library-panel="exports" role="tabpanel" hidden>
+  <div class="export-grid">
+    <article class="export-card card">
+      <div class="export-icon">PDF</div>
+      <h2>当前天气与穿衣建议</h2>
+      <p>导出舒适度、穿衣方案和推荐依据。</p>
+      <button class="button primary" type="button" data-export="weather-pdf">导出 PDF</button>
+    </article>
+    <article class="export-card card">
+      <div class="export-icon">XLS</div>
+      <h2>多日天气预报</h2>
+      <p>包含当前、逐小时和逐日预报工作表。</p>
+      <button class="button secondary" type="button" data-export="weather-xlsx">导出 Excel</button>
+    </article>
+    <article class="export-card card">
+      <div class="export-icon">XLS</div>
+      <h2>数字衣橱</h2>
+      <p>导出服饰类别、保暖等级、防雨性和备注。</p>
+      <button class="button secondary" type="button" data-export="wardrobe-xlsx">导出 Excel</button>
+    </article>
+  </div>
+  <p class="form-hint">如果导出失败，页面会显示明确原因，不会静默忽略。</p>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/favorites.js') }}" defer></script>
+{% endblock %}
+

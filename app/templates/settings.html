@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}个人设置 · 云衣气象{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Personal preferences</p>
+    <h1>让建议更像你</h1>
+    <p class="page-subtitle">偏好只保存在本机，不会记录姓名、密码或敏感身份信息。</p>
+  </div>
+  <a class="button secondary" href="{{ url_for('pages.index', city=current_city_slug) }}">返回今日穿搭</a>
+</section>
+
+<section class="settings-layout">
+  <form class="settings-form card" id="preferences-form" aria-describedby="settings-status">
+    <div class="form-section">
+      <div class="form-section-head">
+        <span class="section-number">01</span>
+        <div><h2>身体感受</h2><p>用于调整基础保暖层级。</p></div>
+      </div>
+      <div class="form-grid">
+        <label>年龄段
+          <select name="age_group" data-pref-field="age_group" required>
+            <option value="child">儿童</option><option value="teen">青少年</option><option value="adult">成人</option><option value="senior">老人</option>
+          </select>
+        </label>
+        <label>冷热敏感度
+          <select name="sensitivity" data-pref-field="sensitivity" required>
+            <option value="cold">怕冷</option><option value="normal">正常</option><option value="hot">怕热</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-head">
+        <span class="section-number">02</span>
+        <div><h2>日常活动</h2><p>活动越强，身体产热通常越明显。</p></div>
+      </div>
+      <div class="form-grid">
+        <label>活动强度
+          <select name="activity" data-pref-field="activity" required>
+            <option value="low">低强度</option><option value="medium">中等强度</option><option value="high">高强度</option>
+          </select>
+        </label>
+        <label>户外时长
+          <select name="outdoor_duration" data-pref-field="outdoor_duration" required>
+            <option value="short">短时</option><option value="medium">半小时到两小时</option><option value="long">长时间</option>
+          </select>
+        </label>
+        <label>主要出行方式
+          <select name="transport" data-pref-field="transport" required>
+            <option value="walk">步行</option><option value="cycle">骑行</option><option value="transit">公共交通</option><option value="drive">驾车</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-head">
+        <span class="section-number">03</span>
+        <div><h2>辅助偏好</h2><p>更早提示雨具或防晒用品。</p></div>
+      </div>
+      <div class="toggle-grid">
+        <label class="toggle-card">
+          <input type="checkbox" name="rain_sensitive" data-pref-field="rain_sensitive">
+          <span class="toggle-ui"></span>
+          <span><strong>比较容易被雨淋湿</strong><small>降水概率达到 20% 时提前提示雨具</small></span>
+        </label>
+        <label class="toggle-card">
+          <input type="checkbox" name="sun_sensitive" data-pref-field="sun_sensitive">
+          <span class="toggle-ui"></span>
+          <span><strong>需要加强防晒</strong><small>紫外线指数达到 2 时提示防晒用品</small></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-footer">
+      <p id="settings-status" data-settings-status>正在读取偏好…</p>
+      <div class="inline-actions">
+        <button class="button ghost" type="button" data-reset-preferences>恢复默认</button>
+        <button class="button primary" type="submit" data-save-preferences disabled>保存偏好</button>
+      </div>
+    </div>
+  </form>
+
+  <aside class="preview-panel card">
+    <p class="eyebrow">Live preview</p>
+    <h2>偏好变化后的建议</h2>
+    <div class="preview-weather">
+      <span data-preview-city>上海</span>
+      <strong data-preview-temp>--°</strong>
+      <span data-preview-level>加载中</span>
+    </div>
+    <div class="preview-outfit" data-preview-outfit></div>
+    <div class="preview-reasons"><strong>推荐依据</strong><ul data-preview-reasons></ul></div>
+    <a class="button secondary full-width" href="{{ url_for('pages.wardrobe', city=current_city_slug) }}">查看数字衣橱</a>
+  </aside>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/settings.js') }}" defer></script>
+{% endblock %}
+

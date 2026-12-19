@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}数字衣橱 · 云衣气象{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">Digital wardrobe</p>
+    <h1>管理你的数字衣橱</h1>
+    <p class="page-subtitle">记录保暖能力和使用场景，让天气建议更容易落到真实穿搭上。</p>
+  </div>
+  <button class="button primary" type="button" data-add-item><span aria-hidden="true">＋</span> 添加服饰</button>
+</section>
+
+<section class="wardrobe-overview">
+  <div class="overview-number"><span>衣橱服饰</span><strong data-wardrobe-count>0</strong></div>
+  <div class="overview-number"><span>上装</span><strong data-category-count="upper">0</strong></div>
+  <div class="overview-number"><span>外套</span><strong data-category-count="outerwear">0</strong></div>
+  <div class="overview-number"><span>鞋履与雨具</span><strong data-category-count="weather-gear">0</strong></div>
+  <div class="overview-tip">天气条件会与服饰的保暖等级、防雨性和场景匹配。</div>
+</section>
+
+<section class="wardrobe-toolbar card">
+  <label class="inline-field">筛选类别
+    <select id="wardrobe-filter">
+      <option value="all">全部服饰</option><option value="upper">上装</option><option value="lower">下装</option><option value="outerwear">外套</option><option value="footwear">鞋履</option><option value="accessory">配件</option><option value="rain_gear">雨具</option>
+    </select>
+  </label>
+  <p data-wardrobe-status aria-live="polite">正在读取衣橱…</p>
+</section>
+
+<section class="smart-outfit card">
+  <div class="smart-outfit-head">
+    <div>
+      <p class="eyebrow">Smart match</p>
+      <h2>根据今日天气生成搭配</h2>
+      <p>优先匹配温度、降水、户外场景与服饰保暖等级。</p>
+    </div>
+    <button class="button primary" type="button" data-generate-outfit>生成搭配</button>
+  </div>
+  <div class="smart-outfit-result hidden" data-outfit-result>
+    <div class="match-summary">
+      <div class="match-score"><strong data-match-score>0%</strong><span>衣橱匹配度</span></div>
+      <p data-outfit-summary></p>
+    </div>
+    <div class="selected-outfit" data-selected-outfit></div>
+    <div class="outfit-missing hidden" data-outfit-missing></div>
+    <div class="smart-outfit-reasons"><strong>匹配理由</strong><ul data-outfit-reasons></ul></div>
+    <div class="outfit-save-row">
+      <span data-outfit-city-label></span>
+      <button class="button secondary" type="button" data-save-generated-outfit>保存为收藏穿搭</button>
+    </div>
+  </div>
+</section>
+
+<section class="wardrobe-grid" id="wardrobe-grid" aria-live="polite"></section>
+
+<section class="empty-panel card hidden" id="wardrobe-empty">
+  <div class="empty-illustration" aria-hidden="true"></div>
+  <h2>衣橱里还没有服饰</h2>
+  <p>添加第一件衣物后，就能记录它的保暖等级和适合场景。</p>
+  <button class="button primary" type="button" data-add-item>添加第一件服饰</button>
+</section>
+
+<dialog class="item-dialog" id="wardrobe-dialog" aria-labelledby="wardrobe-dialog-title">
+  <form method="dialog" id="wardrobe-form">
+    <div class="dialog-header">
+      <div><p class="eyebrow">Wardrobe item</p><h2 id="wardrobe-dialog-title">添加服饰</h2></div>
+      <button class="icon-button" type="button" data-close-dialog="wardrobe-dialog" aria-label="关闭">×</button>
+    </div>
+    <input type="hidden" id="wardrobe-item-id">
+    <div class="form-grid">
+      <label>服饰名称<input id="wardrobe-name" name="name" type="text" maxlength="100" required placeholder="例如：厚针织衫"></label>
+      <label>类别
+        <select id="wardrobe-category" name="category" required>
+          <option value="upper">上装</option><option value="lower">下装</option><option value="outerwear">外套</option><option value="footwear">鞋履</option><option value="accessory">配件</option><option value="rain_gear">雨具</option>
+        </select>
+      </label>
+      <label>保暖等级
+        <select id="wardrobe-warmth" name="warmth_level" required>
+          <option value="1">1 · 极寒</option><option value="2">2 · 严寒</option><option value="3">3 · 冷</option><option value="4">4 · 凉</option><option value="5">5 · 舒适</option><option value="6">6 · 偏热</option><option value="7">7 · 炎热</option>
+        </select>
+      </label>
+      <label>防雨性
+        <select id="wardrobe-rain" name="rain_proof" required>
+          <option value="none">不防雨</option><option value="light">轻度防雨</option><option value="strong">较强防雨</option>
+        </select>
+      </label>
+      <label class="span-2">颜色<input id="wardrobe-colors" name="colors" type="text" required placeholder="多个颜色用逗号分隔，如：藏青，白色"></label>
+    </div>
+    <fieldset>
+      <legend>适合季节</legend>
+      <div class="check-row">
+        <label><input type="checkbox" name="seasons" value="spring">春季</label><label><input type="checkbox" name="seasons" value="summer">夏季</label><label><input type="checkbox" name="seasons" value="autumn">秋季</label><label><input type="checkbox" name="seasons" value="winter">冬季</label><label><input type="checkbox" name="seasons" value="all">四季</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>使用场景</legend>
+      <div class="check-row">
+        <label><input type="checkbox" name="scenarios" value="commute">通勤</label><label><input type="checkbox" name="scenarios" value="work">工作</label><label><input type="checkbox" name="scenarios" value="outdoor">户外</label><label><input type="checkbox" name="scenarios" value="sport">运动</label><label><input type="checkbox" name="scenarios" value="casual">休闲</label><label><input type="checkbox" name="scenarios" value="travel">旅行</label><label><input type="checkbox" name="scenarios" value="all">通用</label>
+      </div>
+    </fieldset>
+    <label>备注<textarea id="wardrobe-notes" name="notes" maxlength="500" rows="3" placeholder="例如：适合内搭，不建议正式场合"></textarea></label>
+    <p class="form-error hidden" id="wardrobe-form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button class="button secondary" type="button" data-close-dialog="wardrobe-dialog">取消</button>
+      <button class="button primary" type="submit" data-save-wardrobe>保存服饰</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/wardrobe.js') }}" defer></script>
+{% endblock %}
+
